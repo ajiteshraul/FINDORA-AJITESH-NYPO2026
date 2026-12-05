@@ -1,0 +1,12 @@
+{
+  "name": "findora-lost-and-found",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FINDORA — Intelligent Virtual Lost & Found Network",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,17 @@
+const DB_KEY='findora_db_v1';
+const demoItems=[
+{id:'FD-1001',type:'lost',name:'Blue Water Bottle',category:'Water Bottles',location:'School Auditorium',date:'2026-12-05',description:'Blue Milton insulated bottle with a small silver sticker near the base.',colour:'Blue',brand:'Milton',details:'Silver sticker near base',emoji:'🧴',sample:true,created:Date.now()-600000},
+{id:'FD-1002',type:'found',name:'Blue Milton Bottle',category:'Water Bottles',location:'School Auditorium',date:'2026-12-05',description:'Blue Milton bottle found after the school programme.',colour:'Blue',brand:'Milton',details:'Small silver sticker near base',custody:'School office',emoji:'🧴',sample:true,created:Date.now()-500000},
+{id:'FD-1003',type:'lost',name:'Scientific Calculator',category:'Electronics',location:'Room 204',date:'2026-12-04',description:'Black scientific calculator with a faded name label on the back.',colour:'Black',brand:'Casio',details:'Faded name label',emoji:'🧮',sample:true,created:Date.now()-400000},
+{id:'FD-1004',type:'found',name:'Scientific Calculator',category:'Electronics',location:'Classroom 204',date:'2026-12-04',description:'Black Casio scientific calculator found under a desk.',colour:'Black',brand:'Casio',details:'Label mark on back',custody:'Security desk',emoji:'🧮',sample:true,created:Date.now()-300000},
+{id:'FD-1005',type:'lost',name:'School ID Card',category:'Identity Cards',location:'Main corridor',date:'2026-12-03',description:'Student identity card in a transparent holder.',colour:'White',brand:'',details:'Blue lanyard',emoji:'🪪',sample:true,created:Date.now()-200000},
+{id:'FD-1006',type:'found',name:'Black Backpack',category:'Bags',location:'Library entrance',date:'2026-12-03',description:'Black backpack with two front zip pockets.',colour:'Black',brand:'',details:'Two front zip pockets',custody:'With finder',emoji:'🎒',sample:true,created:Date.now()-100000},
+{id:'FD-1007',type:'lost',name:'Mathematics Textbook',category:'Books',location:'Library',date:'2026-12-02',description:'Class 8 mathematics textbook with a green name label.',colour:'Green',brand:'',details:'Green name label',emoji:'📘',sample:true,created:Date.now()-80000},
+{id:'FD-1008',type:'found',name:'Set of Keys',category:'Keys',location:'Sports ground',date:'2026-12-02',description:'Three silver keys attached to a small round keyring.',colour:'Silver',brand:'',details:'Round keyring',custody:'Designated collection point',emoji:'🔑',sample:true,created:Date.now()-70000}
+];
+function freshDB(){return {items:demoItems.map(x=>({...x})),claims:[],notifications:[{id:'N-1',title:'Welcome to FINDORA',message:'Your local demo workspace is ready. Try reporting an item or exploring smart matches.',time:Date.now(),read:false}],user:{name:'Demo Owner',email:'owner@findora.demo',role:'owner'},settings:{theme:'dark'},matches:[],seeded:true}}
+function loadDB(){try{let d=JSON.parse(localStorage.getItem(DB_KEY));if(!d||!Array.isArray(d.items))return freshDB();return {...freshDB(),...d}}catch(e){return freshDB()}}
+let db=loadDB();function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));return true}catch(e){toast('Storage limit reached. Try using a smaller image.','error');return false}}
+function uid(prefix='FD'){return prefix+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function activeItems(){return db.items.filter(x=>x.status!=='returned'&&!x.deleted)}
+function addNotification(title,message){db.notifications.unshift({id:uid('N'),title,message,time:Date.now(),read:false});saveDB()}
